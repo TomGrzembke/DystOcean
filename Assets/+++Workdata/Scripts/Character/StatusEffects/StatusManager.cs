@@ -4,65 +4,57 @@ using UnityEngine.AI;
 
 public class StatusManager : MonoBehaviour
 {
-    #region serialized fields
-    [SerializeField] bool isPlayer;
     public bool IsPlayer => isPlayer;
+    [SerializeField] bool isPlayer;
+
+    //Public getter, private setter oneliner
+    [field: SerializeField] public Creatures CreatureType { get; private set; }
     public Creatures TargetLayer => targetLayer;
     [SerializeField] Creatures targetLayer;
-    public Creatures CreatureType => creatureType;
-    [SerializeField] Creatures creatureType;
-    public Transform Trans => trans;
-    [SerializeField] Transform trans;
-    public StunSubject StunSunject => stunSubject;
-    [SerializeField] StunSubject stunSubject;
-    public HealthSubject HealthSubject => healthSubject;
-    [SerializeField] HealthSubject healthSubject;
-    public SpeedSubject SpeedSubject => speedSubject;
-    [SerializeField] SpeedSubject speedSubject;
-    public GrabTransManager GrabManager => grabManager;
-    [SerializeField] GrabTransManager grabManager;
-    public ApplyStatusEffects ApplyStatusEffects => applyStatusEffects;
-    [SerializeField] ApplyStatusEffects applyStatusEffects;
-    public CreatureRewards CreatureRewards => creatureRewards;
-    [SerializeField, ConditionalField(nameof(isPlayer), true)] CreatureRewards creatureRewards;
-    public PointSubject PointSubject => pointSubject;
-    [SerializeField] PointSubject pointSubject;
 
-    [SerializeField, ConditionalField(nameof(isPlayer))] NavMeshAgent agent;
-    public NavMeshAgent Agent => agent;
-    #endregion
-
-    #region private fields
-
-    #endregion
-
-    void Awake()
-    {
-        trans = transform;
-    }
+    [field: SerializeField] public StunSubject StunSunject { get; private set; }
+    [field: SerializeField] public HealthSubject HealthSubject { get; private set; }
+    [field: SerializeField] public SpeedSubject SpeedSubject { get; private set; }
+    [field: SerializeField] public GrabTransManager GrabManager { get; private set; }
+    [field: SerializeField] public ApplyStatusEffects ApplyStatusEffects { get; private set; }
+    [field: SerializeField, ConditionalField(nameof(isPlayer), true)] public CreatureRewards CreatureRewards { get; private set; }
+    [field: SerializeField] public PointSubject PointSubject { get; private set; }
+    [field: SerializeField, ConditionalField(nameof(isPlayer))] public NavMeshAgent Agent { get; private set; } 
 
     public void AddHealth(float additionalHealth)
     {
-        healthSubject.AddHealth(additionalHealth);
+        HealthSubject.AddHealth(additionalHealth);
     }
+
     public void AddDamage(float additionalHealth)
     {
-        healthSubject.AddHealth(-additionalHealth);
+        HealthSubject.AddHealth(-additionalHealth);
     }
 
     public void AddStun(float additionalStun)
     {
-        if (Time.timeScale > 0)
-            stunSubject.AddStun(additionalStun);
+        if (Time.timeScale <= 0) return;
+
+        StunSunject.AddStun(additionalStun);
     }
 
     public void AddSpeedModifier(SpeedModifier speedModifier)
     {
-        speedSubject.AddSpeedModifier(speedModifier);
+        SpeedSubject.AddSpeedModifier(speedModifier);
     }
 
     public void RemoveSpeedModifier(SpeedModifier speedModifier)
     {
-        speedSubject.RemoveSpeedModifier(speedModifier);
+        SpeedSubject.RemoveSpeedModifier(speedModifier);
+    }
+
+    public Transform GetTransform()
+    {
+        return transform;
+    }
+
+    public Vector3 GetPosition()
+    {
+        return transform.position;
     }
 }
