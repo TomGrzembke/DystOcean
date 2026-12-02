@@ -1,8 +1,8 @@
 # DystOcean
-.. is a Deepsea-Adventure Game, where a Jellyfish adapts itself against other sea creatures. 
+.. is a deep-sea adventure game where a Jellyfish adapts to other sea creatures. 
 
 - Created in Unity Engine.
-- 2 Programmers. The other one is [Patric Strelow]([https://github.com/prayyOnIntelliJ](https://github.com/Padrie)).
+- 2 Programmers. The other one is [Patric Strelow](https://github.com/Padrie).
 
 <div align="center">
   
